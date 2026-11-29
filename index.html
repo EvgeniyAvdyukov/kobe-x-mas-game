@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коби: морда в оливье</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        <div class="ui">
+            <div class="score">Счет: <span id="score">0</span></div>
+            <div class="high-score">Рекорд: <span id="highScore">0</span></div>
+        </div>
+        <div id="startScreen" class="screen">
+            <h1>Коби: морда в оливье</h1>
+            <p>Нажмите Пробел или Стрелку вверх, чтобы прыгать</p>
+            <button id="startBtn">Начать игру</button>
+        </div>
+        <div id="gameOverScreen" class="screen hidden">
+            <h1>Игра окончена!</h1>
+            <p>Ваш счет: <span id="finalScore">0</span></p>
+            <button id="restartBtn">Играть снова</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
