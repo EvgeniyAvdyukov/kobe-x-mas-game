@@ -3,27 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#141d35">
     <title>Коби: морда в оливье</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="game-container">
-        <canvas id="gameCanvas" width="800" height="400"></canvas>
-        <div class="ui">
-            <div class="score">Счет: <span id="score">0</span></div>
-            <div class="high-score">Рекорд: <span id="highScore">0</span></div>
+    <main class="game-shell">
+        <header class="game-header">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <div class="brand-name">Коби <span>Морда в оливье</span></div>
+            </div>
+            <dl class="scoreboard">
+                <div class="score">
+                    <dt>Счёт</dt>
+                    <dd id="score">0</dd>
+                </div>
+                <div class="high-score">
+                    <dt>Рекорд</dt>
+                    <dd id="highScore">0</dd>
+                </div>
+            </dl>
+        </header>
+
+        <div class="stage">
+            <canvas id="gameCanvas" width="800" height="400" aria-label="Игровое поле"></canvas>
+
+            <section id="startScreen" class="screen" aria-labelledby="gameTitle">
+                <div class="screen-card">
+                    <span class="card-spark" aria-hidden="true">✦</span>
+                    <h1 id="gameTitle">Коби<span>Морда в оливье</span></h1>
+                    <p>Собирай сладости и перепрыгивай препятствия.</p>
+                    <button id="startBtn" type="button">Начать игру <span aria-hidden="true">→</span></button>
+                </div>
+            </section>
+
+            <section id="gameOverScreen" class="screen hidden" aria-labelledby="gameOverTitle">
+                <div class="screen-card result-card">
+                    <span class="card-spark" aria-hidden="true">✦</span>
+                    <h2 id="gameOverTitle">Игра окончена</h2>
+                    <p>Твой счёт <strong id="finalScore">0</strong></p>
+                    <button id="restartBtn" type="button">Играть снова <span aria-hidden="true">↻</span></button>
+                </div>
+            </section>
         </div>
-        <div id="startScreen" class="screen">
-            <h1>Коби: морда в оливье</h1>
-            <p>Нажмите Пробел или Стрелку вверх, чтобы прыгать</p>
-            <button id="startBtn">Начать игру</button>
-        </div>
-        <div id="gameOverScreen" class="screen hidden">
-            <h1>Игра окончена!</h1>
-            <p>Ваш счет: <span id="finalScore">0</span></p>
-            <button id="restartBtn">Играть снова</button>
-        </div>
-    </div>
+
+        <footer class="game-controls" aria-label="Управление">
+            <span><kbd>Пробел</kbd> / <kbd>↑</kbd> Прыжок</span>
+            <span><kbd>↓</kbd> Пригнуться</span>
+        </footer>
+    </main>
     <script src="game.js"></script>
 </body>
 </html>
